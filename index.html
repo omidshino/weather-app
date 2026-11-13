@@ -3,10 +3,77 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Zomi Weather</title>
-    <link href="./style.css" rel="stylesheet" />
+    <title>ZO</title>
+    <link rel="icon" type="img/svg+xml" href="./assets/images/logo/ZO.svg" />
+    <link href="./css/style.css" rel="stylesheet" />
+    <link href="./assets/fontawesome/css/all.css" rel="stylesheet" />
   </head>
   <body>
-    <script src="./script.js"></script>
+    <div class="container">
+      <!-- header -->
+      <div id="header" class="header-container glass-light">
+        <!-- dark/light mode -->
+        <div class="app-theme">
+          <button id="themeButton" type="submit">
+            <i class="fa-sun fa-solid fa-sharp fa-2xl dark-light"></i>
+
+            <i class="fa-moon fa-solid fa-sharp fa-2xl dark-light"></i>
+          </button>
+        </div>
+        <!-- search box -->
+        <div class="search-container">
+          <form id="city" class="location-search">
+            <input
+              id="cityName"
+              type="text"
+              name="location"
+              placeholder="location"
+            />
+          </form>
+        </div>
+        <!-- logo -->
+        <div class="logo-container">
+          <a href="/">
+            <img src="./assets/images/logo/ZO.svg" alt="ZO" />
+          </a>
+        </div>
+      </div>
+
+      <!-- weather section -->
+      <div id="weather" class="glass-light">
+        <!-- upper section -->
+        <div class="weather-condition">
+          <div class="condition">
+            <img src="" alt="weather" />
+            <h2></h2>
+          </div>
+          <div class="tempreture">
+            <h2></h2>
+          </div>
+        </div>
+        <!-- lower section -->
+        <div class="weather-condition-others">
+          <div class="cloud">
+            <i class="fa-cloud fa-solid fa-sharp fa-2xl"></i>
+            <h2></h2>
+          </div>
+          <div class="humidity">
+            <i class="fa-droplet fa-solid fa-sharp fa-2xl"></i>
+            <h2></h2>
+          </div>
+          <div class="wind">
+            <i class="fa-wind fa-solid fa-sharp fa-2xl"></i>
+            <h2></h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- forecast -->
+      <div id="forecast">forecast</div>
+    </div>
+    <footer>
+      <h3>ZO</h3>
+    </footer>
+    <script src="./js/script.js"></script>
   </body>
 </html>
