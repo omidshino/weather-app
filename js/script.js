@@ -5,6 +5,39 @@ const themeButton = document.querySelector("#themeButton");
 const city = document.querySelector("#city");
 const input = document.querySelector("#cityName");
 const weather = document.querySelector("#weather");
+const body = document.querySelector("body");
+const backgroundImages = [
+  "../assets/images/background/cottage-snow.jpg",
+  "../assets/images/background/dark-sky-rain.jpg",
+  "../assets/images/background/forest-mountainr-cloud.jpg",
+  "../assets/images/background/sunflowers-sun.jpg",
+];
+
+body.style.backgroundImage = `url('${backgroundImages[Math.floor(Math.random() * backgroundImages.length)]}')`;
+const backgroundImageChange = (weatherCondition) => {
+  switch (true) {
+    case ["sunny", "sun"].some((w) =>
+      weatherCondition.weather.toLowerCase().includes(w),
+    ):
+      body.style.backgroundImage = `url('../assets/images/background/sunflowers-sun.jpg')`;
+      break;
+    case ["cloudy", "cloud", "overcast", "mist"].some((w) =>
+      weatherCondition.weather.toLowerCase().includes(w),
+    ):
+      body.style.backgroundImage = `url('../assets/images/background/forest-mountainr-cloud.jpg')`;
+      break;
+    case ["rainy", "rain"].some((w) =>
+      weatherCondition.weather.toLowerCase().includes(w),
+    ):
+      body.style.backgroundImage = `url('../assets/images/background/dark-sky-rain.jpg')`;
+      break;
+    case ["snow", "snowy"].some((w) =>
+      weatherCondition.weather.toLowerCase().includes(w),
+    ):
+      body.style.backgroundImage = `url('../assets/images/background/cottage-snow.jpg')`;
+      break;
+  }
+};
 
 // default system theme
 const themeAutoDetection = () => {
@@ -43,12 +76,13 @@ themeButton.addEventListener("click", () => {
 city.addEventListener("submit", async (event) => {
   event.preventDefault();
   try {
-    console.log(cityName.value);
     const res = await fetch(
       `https://api.weatherapi.com/v1/forecast.json?key=2355fdbaabd24ef1a0c65201261111&q=${cityName.value}&days=3&aqi=no&alerts=yes`,
     );
     if (!res.ok) throw new Error(`HTTPS ${res.status}`);
     const data = await res.json();
+
+    console.log(data);
 
     const weatherCondition = {
       weather: data.current.condition.text,
@@ -61,8 +95,8 @@ city.addEventListener("submit", async (event) => {
       wind: data.current.wind_kph,
     };
 
-    console.log("data fetcehd:", data);
-    console.log("response json:", res);
+    backgroundImageChange(weatherCondition);
+
     weatherConditionShow(weatherCondition);
   } catch (error) {
     console.log(error);

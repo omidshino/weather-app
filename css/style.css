@@ -42,7 +42,6 @@ body {
   transition: all 1s ease;
   min-height: 100vh;
   overflow-x: hidden;
-  background-image: url("../assets/images/background/nick-nice-ve-R7PCjJDk-unsplash.jpg");
   background-size: cover;
   background-repeat: no-repeat;
   background-attachment: fixed;
