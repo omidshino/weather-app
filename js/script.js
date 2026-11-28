@@ -154,6 +154,9 @@ const weatherConditionShow = (weatherCondition) => {
 const weatherForecastShow = (weatherForecast) => {
   // hourly forecast
   hourlyForcastContainer.style.display = "flex";
+
+  //map
+
   for (let i = 0; i < weatherForecast.forecastHour.length; i++) {
     const hourlyCondition = weatherForecast.forecastHour[i];
 
@@ -183,8 +186,6 @@ const weatherForecastShow = (weatherForecast) => {
     hourlyForecastCondition.appendChild(hourlyForecastConditionIcon);
     hourlyForecastCondition.appendChild(hourlyForecastConditionDegree);
   }
-
-  console.log("data", weatherForecast);
 
   //daily forecast
   dailyForcastContainer.style.display = "flex";
@@ -216,8 +217,6 @@ const weatherForecastShow = (weatherForecast) => {
     swiperDaily.appendChild(dailyForecastConditionIcon);
     swiperDaily.appendChild(dailyForecastConditionMaxDegree);
     swiperDaily.appendChild(dailyForecastConditionMinDegree);
-
-    console.log("hello");
   }
 };
 
@@ -230,7 +229,7 @@ const swiper = new Swiper(".swiper", {
 });
 
 const swiperCards = new Swiper(".swiper_cards", {
-  slidesPerView: 1,
+  slidesPerView: "auto",
   effect: "cards",
   navigation: {
     nextEl: ".swiper-button-next",

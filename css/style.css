@@ -197,7 +197,7 @@ input:focus-visible {
 #daily_forecast {
   display: none;
   justify-content: space-between;
-  margin-top: 40px;
+  margin-top: 10px;
   padding: 15px 15px;
   width: 75%;
 }
@@ -208,6 +208,7 @@ input:focus-visible {
   justify-content: center;
   align-items: center;
   text-align: center;
+  padding: 8px 0 8px 0;
 }
 
 .swiper-button-prev,
