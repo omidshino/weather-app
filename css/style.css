@@ -78,6 +78,7 @@ body {
   border-radius: 20px;
   margin: 30px 30px 30px 30px;
   padding: 20px;
+  z-index: 1;
 }
 
 .app-theme {
@@ -136,7 +137,7 @@ input:focus-visible {
   flex-direction: column;
   justify-content: center;
   justify-items: center;
-  margin-top: 18vh;
+  margin-top: 15vh;
   padding: 15px;
   width: 75%;
 }
@@ -174,6 +175,43 @@ input:focus-visible {
   gap: 2rem;
 }
 
+/* forecast */
+
+#hourly_forecast {
+  display: none;
+  justify-content: space-between;
+  margin-top: 2vh;
+  padding: 15px 15px;
+  width: 75%;
+}
+
+.hourly-forecast-condition {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* .hourly-slide-container { */
+/*   display: flex; */
+/*   width: 100%; */
+/*   justify-content: space-around; */
+/* } */
+
+#daily_forecast {
+  display: none;
+  justify-content: space-between;
+  margin-top: 40px;
+  padding: 15px 15px;
+  width: 75%;
+}
+
+.swiper-button-prev,
+.swiper-button-next {
+  width: 10px !important;
+}
+
 /* footer */
 
 footer {
@@ -186,6 +224,17 @@ footer {
 /* media query */
 
 @media (min-width: 1440px) {
+  body {
+    display: flex;
+    flex-direction: column;
+    transition: all 1s ease;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+
   .app-theme {
     padding: 0 24px 0 24px;
   }
