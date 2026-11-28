@@ -31,8 +31,7 @@
   color: #ffd93d !important;
   box-shadow: 0px 0px 44px 9px #ffd93d;
 }
-
-img {
+.logo-container img {
   width: 100%;
 }
 
@@ -150,10 +149,6 @@ input:focus-visible {
   align-items: center;
 }
 
-.condition img {
-  width: 8rem;
-}
-
 /* lower section */
 
 .weather-condition-others {
@@ -205,6 +200,14 @@ input:focus-visible {
   margin-top: 40px;
   padding: 15px 15px;
   width: 75%;
+}
+
+#daily_forecast .swiper-slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
 }
 
 .swiper-button-prev,

@@ -16,11 +16,17 @@ const backgroundImages = [
 ];
 
 // forecast hidden at first
+//hourly forecast
 const hourlyForcastContainer = document.querySelector("#hourly_forecast");
 const hourlyForcastWrapper = document.querySelector(
   "#hourly_forecast .swiper-wrapper",
 );
+
+// daily forecast
 const dailyForcastContainer = document.querySelector("#daily_forecast");
+const dailyForecastWrapper = document.querySelector(
+  "#daily_forecast .swiper-wrapper",
+);
 
 // background image change according to the weather condition
 body.style.backgroundImage = `url('${backgroundImages[Math.floor(Math.random() * backgroundImages.length)]}')`;
@@ -92,8 +98,6 @@ city.addEventListener("submit", async (event) => {
     if (!res.ok) throw new Error(`HTTPS ${res.status}`);
     const data = await res.json();
 
-    console.log(data);
-
     const weatherCondition = {
       weather: data.current.condition.text,
       weatherIcon: data.current.condition.icon,
@@ -109,9 +113,6 @@ city.addEventListener("submit", async (event) => {
       forecastDay: data.forecast.forecastday,
       forecastHour: data.forecast.forecastday[0].hour,
     };
-
-    console.log(weatherForecast.forecastDay);
-    console.log(weatherForecast.forecastHour);
 
     backgroundImageChange(weatherCondition);
 
@@ -151,6 +152,7 @@ const weatherConditionShow = (weatherCondition) => {
 
 // weather forecsat show
 const weatherForecastShow = (weatherForecast) => {
+  // hourly forecast
   hourlyForcastContainer.style.display = "flex";
   for (let i = 0; i < weatherForecast.forecastHour.length; i++) {
     const hourlyCondition = weatherForecast.forecastHour[i];
@@ -180,17 +182,56 @@ const weatherForecastShow = (weatherForecast) => {
     hourlyForecastCondition.appendChild(hourlyForecastTime);
     hourlyForecastCondition.appendChild(hourlyForecastConditionIcon);
     hourlyForecastCondition.appendChild(hourlyForecastConditionDegree);
-    // swiperHourly.innerHTML = i;
-
-    console.log(swiperHourly);
-    console.log(hourlyCondition);
   }
-  dailyForcastContainer.style.display = "flex";
+
   console.log("data", weatherForecast);
+
+  //daily forecast
+  dailyForcastContainer.style.display = "flex";
+  for (let i = 0; i < weatherForecast.forecastDay.length; i++) {
+    const dailyCondition = weatherForecast.forecastDay[i];
+
+    //parent
+    const swiperDaily = document.createElement("div");
+    swiperDaily.classList.add("swiper-slide", "glass-light");
+
+    //child 1 (date)
+    const dailyForecastDate = document.createElement("div");
+    dailyForecastDate.innerHTML = dailyCondition.date;
+
+    // child 2 (condition icon)
+    const dailyForecastConditionIcon = document.createElement("img");
+    dailyForecastConditionIcon.src = dailyCondition.day.condition.icon;
+
+    // child 3 (degree)
+    const dailyForecastConditionMaxDegree = document.createElement("div");
+    dailyForecastConditionMaxDegree.innerHTML =
+      "Max " + dailyCondition.day.maxtemp_c + "℃";
+    const dailyForecastConditionMinDegree = document.createElement("div");
+    dailyForecastConditionMinDegree.innerHTML =
+      "Min " + dailyCondition.day.mintemp_c + "℃";
+
+    dailyForecastWrapper.appendChild(swiperDaily);
+    swiperDaily.appendChild(dailyForecastDate);
+    swiperDaily.appendChild(dailyForecastConditionIcon);
+    swiperDaily.appendChild(dailyForecastConditionMaxDegree);
+    swiperDaily.appendChild(dailyForecastConditionMinDegree);
+
+    console.log("hello");
+  }
 };
 
 const swiper = new Swiper(".swiper", {
   slidesPerView: 2.5,
+  navigation: {
+    nextEl: ".swiper-button-next",
+    prevEl: ".swiper-button-prev",
+  },
+});
+
+const swiperCards = new Swiper(".swiper_cards", {
+  slidesPerView: 1,
+  effect: "cards",
   navigation: {
     nextEl: ".swiper-button-next",
     prevEl: ".swiper-button-prev",
